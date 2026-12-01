@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#203d2e">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("greenora-theme");
+      if (t) document.documentElement.dataset.theme = t;
+      var c = localStorage.getItem("greenora-currency");
+      if (c) document.documentElement.dataset.currency = c;
+    var u = localStorage.getItem("greenora-user");
+   if (u) document.documentElement.dataset.user = "1";
+    } catch (e) {}
+  })();
+</script>
+  <meta name="description" content="Greenora — экологичные товары для сада и фермы, советы и инструкции по бережному выращиванию.">
+  <title>Greenora — расти ближе к природе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">ЕСТЕСТВЕННЫЙ ВЫБОР · ОСОЗНАННОЕ САДОВОДСТВО · БЕРЕЖНО К ПЛАНЕТЕ</div>
+  <header class="site-header">
+    <a class="brand brand-header" href="#" aria-label="Greenora — главная">
+      <img class="brand-logo-image" src="greenora-logo.png" alt="Greenora — Grow with Nature">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+   <nav class="navigation" id="navigation">
+  <a href="#shop">Магазин</a>
+  <a href="#guides">Советы</a>
+  <a href="#about">О нас</a>
+  <button class="cart-button" id="openCart">Корзина <span id="cartCount">0</span></button>
+<button class="account-button" id="openAccount" type="button">Войти</button>
+  <div class="settings-panel">
+    <button class="theme-toggle" id="themeToggle" type="button"
+            aria-label="Переключить тёмную тему" title="Сменить тему">🌙</button>
+    <div class="currency-switch" role="group" aria-label="Валюта">
+      <button type="button" data-currency="EUR" class="active">€ EUR</button>
+      <button type="button" data-currency="USD">$ USD</button>
+      <button type="button" data-currency="RUB">₽ RUB</button>
+    </div>
+  </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Для тех, кто растит с любовью</p>
+        <h1>Пусть<br>растёт <em>живое.</em></h1>
+        <p class="hero-description">Экологичные товары для сада и фермы. Простые знания, здоровая почва и маленькие привычки, из которых вырастает большое будущее.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#shop">Выбрать товары <span>↗</span></a>
+          <a class="button button-outline" href="#guides">Изучить гид</a>
+        </div>
+        <div class="hero-note"><span class="note-mark">✳</span> Для сада, дома и повседневной жизни.</div>
+      </div>
+      <div class="hero-visual slider" id="heroSlider">
+  <div class="slider-track">
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=85" alt="Зелёные растения в саду">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=85" alt="Растения в теплице">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=85" alt="Сбор урожая в саду">
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=1200&q=85" alt="Уход за растениями">
+    </div>
+  </div>
+  <button class="slider-arrow prev" id="heroPrev" type="button" aria-label="Предыдущий слайд">‹</button>
+  <button class="slider-arrow next" id="heroNext" type="button" aria-label="Следующий слайд">›</button>
+  <div class="slider-dots" id="heroDots" role="tablist" aria-label="Слайды">
+    <button class="dot active" data-slide="0" type="button" aria-label="Слайд 1"></button>
+    <button class="dot" data-slide="1" type="button" aria-label="Слайд 2"></button>
+    <button class="dot" data-slide="2" type="button" aria-label="Слайд 3"></button>
+    <button class="dot" data-slide="3" type="button" aria-label="Слайд 4"></button>
+  </div>
+  <div class="image-label">
+    <span id="heroCounter">01 / 04</span>
+    <strong id="heroCaption">Искусство выращивать</strong>
+  </div>
+</div>
+    </section>
+
+    <section class="values" aria-label="Наши ценности">
+      <div><span class="value-icon">✳</span><strong>Природный подход</strong><small>Бережно к почве и растениям</small></div>
+      <div><span class="value-icon">↻</span><strong>Меньше отходов</strong><small>Осознанные решения каждый день</small></div>
+      <div><span class="value-icon">⌁</span><strong>Больше знаний</strong><small>Понятные инструкции для каждого</small></div>
+    </section>
+
+    <section class="section-wrap section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">The conscious garden</p><h2>Магазин с заботой<span class="period">.</span></h2></div>
+        <p class="heading-note">Полезные вещи для тех,<br>кто выращивает будущее.</p>
+      </div>
+      <div class="filter-bar" id="filters" aria-label="Категории товаров">
+        <button class="filter active" data-filter="all">Все товары</button>
+        <button class="filter" data-filter="soil">Для почвы</button>
+        <button class="filter" data-filter="growing">Выращивание</button>
+        <button class="filter" data-filter="tools">Инструменты</button>
+        <button class="filter" data-filter="home">Для дома</button>
+        <button class="filter" data-filter="reusable">Многоразовые вещи</button>
+        <button class="filter" data-filter="food">Натуральные продукты</button>
+      </div>
+
+      <!-- ===== Панель управления каталогом ===== -->
+      <div class="catalog-toolbar">
+        <div class="toolbar-group">
+          <label class="toolbar-label" for="sortSelect">Сортировка:</label>
+          <select id="sortSelect" class="toolbar-select">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешёвые</option>
+            <option value="price-desc">Сначала дорогие</option>
+            <option value="name-asc">По названию (А–Я)</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group price-filter">
+          <span class="toolbar-label">Цена:</span>
+          <input type="number" id="priceMin" class="price-input" placeholder="от" min="0" step="0.1">
+          <span class="price-sep">—</span>
+          <input type="number" id="priceMax" class="price-input" placeholder="до" min="0" step="0.1">
+          <button type="button" id="applyPriceFilter" class="toolbar-btn">ОК</button>
+          <button type="button" id="resetPriceFilter" class="toolbar-btn toolbar-btn--ghost">Сброс</button>
+        </div>
+
+        <div class="toolbar-group search-group">
+          <input type="search" id="catalogSearch" class="toolbar-search" placeholder="Поиск по каталогу...">
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <span id="visibleCount" class="visible-count"></span>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="button button-outline" type="button">Показать ещё</button>
+      </div>
+
+      <div class="consumer-intro">
+        <div>
+          <p class="eyebrow">Beyond the garden</p>
+          <h3>Экологичный выбор —<br><em>на каждый день.</em></h3>
+        </div>
+        <p>Не только для сада: многоразовые аксессуары, вещи для дома и натуральные продукты, которые помогают сделать повседневные привычки осознаннее.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1100&q=85" alt="Растения в теплице" loading="lazy">
+        <span class="photo-caption">Cultivate a little wonder.</span>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Не просто купить. Понять.</p>
+        <h2>Зелёные привычки начинаются с знаний.</h2>
+        <p>Хороший урожай начинается с понимания природы. Мы объединяем полезные товары и понятные инструкции, чтобы каждый мог выращивать бережнее — на балконе, в саду или на ферме.</p>
+        <div class="principles">
+          <div><span>01</span><p><strong>Понимай свою почву</strong><small>Изучай структуру, влажность и потребности растений.</small></p></div>
+          <div><span>02</span><p><strong>Выбирай осознанно</strong><small>Покупай то, что действительно решает задачу.</small></p></div>
+          <div><span>03</span><p><strong>Наблюдай за результатом</strong><small>Записывай изменения и учись на каждом сезоне.</small></p></div>
+        </div>
+        <a class="button button-dark" href="#guides">Открыть садовый гид ↗</a>
+      </div>
+    </section>
+
+    <section class="section-wrap section guides-section" id="guides">
+      <div class="section-heading">
+        <div><p class="eyebrow">The growing journal</p><h2>Твой садовый гид<span class="period">.</span></h2></div>
+        <p class="heading-note">Практика, которую легко<br>применить на своём участке.</p>
+      </div>
+      <div class="guide-grid" id="guideGrid"></div>
+    </section>
+
+    <section class="quote-section">
+      <p class="eyebrow">A little reminder</p>
+      <blockquote>«Мы не просто выращиваем растения. Мы выращиваем будущее, в котором хотим жить».</blockquote>
+      <span>GROW SLOW · LIVE WELL · STAY ROOTED</span>
+    </section>
+
+    <section class="newsletter section-wrap">
+      <p class="eyebrow">Письма из зелёного мира</p>
+      <h2>Расти вместе с нами.</h2>
+      <p>Сезонные советы, полезные инструкции и идеи для твоего сада.<br>Без спама — только то, что действительно пригодится.</p>
+      <form id="newsletterForm" class="newsletter-form">
+        <label class="visually-hidden" for="emailInput">Твой e-mail</label>
+        <input id="emailInput" type="email" placeholder="Твой e-mail" required>
+        <button class="button button-dark" type="submit">Подписаться ↗</button>
+      </form>
+      <p class="form-message" id="formMessage" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#">Greenora<span>GROW WITH NATURE</span></a>
+    <p>Меньше вреда. Больше жизни. © <span id="year"></span>Greenora</p>
+    <a href="#top" class="back-top">В начало ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal" id="cartDialog">
+    <div class="modal-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Твоя корзина</h2></div><button class="icon-button" data-close="cartDialog" aria-label="Закрыть">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Итого</span><strong id="cartTotal">€ 0.00</strong></div>
+    <button class="button button-dark full-button" id="checkoutButton">Перейти к оформлению</button>
+  </dialog>
+
+  <dialog class="modal guide-modal" id="guideDialog">
+    <div class="modal-heading"><div><p class="eyebrow">Greenora FIELD NOTES</p><h2 id="guideModalTitle">Инструкция</h2></div><button class="icon-button" data-close="guideDialog" aria-label="Закрыть">×</button></div>
+    <div id="guideModalBody" class="guide-modal-body"></div>
+    <button class="button button-dark full-button" data-close="guideDialog">Понятно, спасибо</button>
+  </dialog>
+
+<!-- Окно входа/регистрации -->
+<dialog class="modal auth-modal" id="authDialog">
+  <button class="auth-close" data-close="authDialog" aria-label="Закрыть">×</button>
+  
+  <div class="auth-shell">
+    <!-- Левая зелёная панель -->
+    <aside class="auth-aside">
+      <div>
+        <span class="auth-logo">Greenora</span>
+        <p class="auth-aside-eyebrow">GROW WITH NATURE</p>
+      </div>
+      <div class="auth-aside-body">
+        <h3>Расти вместе<br>с нами.</h3>
+        <p>Сезонные советы, история заказов и бережные привычки — всё в одном месте.</p>
+        <ul class="auth-benefits">
+          <li><span>✳</span> История ваших заказов</li>
+          <li><span>↻</span> Быстрое оформление</li>
+          <li><span>⌁</span> Подборки и гид по уходу</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Правая часть с формой -->
+    <div class="auth-main">
+      <div class="auth-head">
+        <p class="eyebrow" id="authEyebrow">С возвращением</p>
+        <h2 id="authTitle">Вход в аккаунт</h2>
+        <p class="auth-subtitle" id="authSubtitle">Войдите, чтобы сохранять заказы и получать советы.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin" type="button" role="tab">Вход</button>
+        <button class="auth-tab" id="tabRegister" type="button" role="tab">Регистрация</button>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <label class="auth-field" id="nameField" hidden>
+          <span class="auth-label">Имя</span>
+          <span class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">◍</span>
+            <input id="authName" type="text" autocomplete="name" placeholder="Как к тебе обращаться">
+          </span>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">E-mail</span>
+          <span class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">@</span>
+            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </span>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">Пароль</span>
+          <span class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">✳</span>
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" required minlength="6">
+            <button class="auth-reveal" type="button" id="togglePassword" aria-label="Показать пароль">👁</button>
+          </span>
+          <span class="auth-strength" id="passwordStrength" aria-live="polite">
+            <span class="auth-strength-bar"><i></i><i></i><i></i></span>
+            <em>Надёжность пароля</em>
+          </span>
+        </label>
+
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button class="button button-dark full-button auth-submit" type="submit" id="authSubmit">Войти</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<!-- Окно профиля -->
+<dialog class="modal" id="accountDialog">
+  <div class="modal-heading">
+    <div><p class="eyebrow">YOUR GREENORA</p><h2 id="accountName">Профиль</h2></div>
+    <button class="icon-button" data-close="accountDialog" aria-label="Закрыть">×</button>
+  </div>
+  <p class="account-email" id="accountEmail"></p>
+  <div class="account-stats">
+    <div><strong id="statOrders">0</strong><small>заказов</small></div>
+    <div><strong id="statItems">0</strong><small>товаров</small></div>
+    <div><strong id="statSpent">€ 0.00</strong><small>потрачено</small></div>
+  </div>
+  <h3 class="account-subtitle">История заказов</h3>
+  <div id="orderHistory" class="order-history"></div>
+  <button class="button button-dark full-button" id="accountLogout" type="button">Выйти из аккаунта</button>
+</dialog>
+</body>
+</html>
